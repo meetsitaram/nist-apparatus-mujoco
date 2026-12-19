@@ -31,7 +31,9 @@ ENGAGE_DIST = 0.008        # m: a free bulb's base this close to an empty holder
 ENGAGE_ANGLE = math.radians(20)   # ... and its axis this close to the holder's: the thread catches
 GUIDE = 0.04               # m: within this of an empty holder's mouth a free bulb passes the socket (guided in)
 REARM = 0.02               # m: a bulb just twisted out must leave the mouth this far before it can catch again
-ON = np.array([0.15, 0.9, 0.25, 1.0])     # a button toggled on (user, 2026-12-18: press once -> green, again -> off)
+ON = np.array([0.15, 0.9, 0.25, 1.0])     # a task button toggled on (user, 2026-12-18: press once -> green, again -> off)
+UNLIT_STICKER = np.array([0.86, 0.86, 0.85, 1.0])   # the key's sticker when off: a shade below the lit glow
+WHITE = np.array([1.0, 1.0, 1.0, 1.0])    # a keypad key toggled on: it glows white like the real ones (user, 2026-12-19)
 LIT, DARK = np.array([1.0, 0.75, 0.1, 1.0]), np.array([1.0, 1.0, 1.0, 1.0])   # digit tile tint: lit / unlit
 
 
@@ -74,6 +76,9 @@ class Tasks:
         self.caps = {k: [(g, m.geom_rgba[g].copy()) for g in range(m.ngeom)
                          if m.geom_bodyid[g] == m.joint(k).bodyid and m.geom_group[g] == 2 and m.geom_rgba[g][:3].mean() > 0.8
                          and not m.geom(g).name.endswith('_light')] for k, _, _ in self.keys}
+        self.halo = {k: m.geom(k + '_glow').id for k, _, _ in self.keys if k.startswith('key_')}
+        self.digit_mat = {k: int(m.geom_matid[g]) for k, _, g in self.keys if k.startswith('key_')}
+        self.digit_glow = {k: m.material(m.material(self.digit_mat[k]).name + '_glow').id for k in self.digit_mat}
         self.latch = m.equality('door_latch').id
         self.pressed = []           # keypad button presses in order (a press = crossing KEY_PRESS)
         self.buttons = []           # button-task presses in order (wall and floor boards)
@@ -89,6 +94,12 @@ class Tasks:
                 (self.pressed if name.startswith('key_') else self.buttons).append(name)
                 self.on[name] = not self.on[name]                       # toggle on each press
             self._down[name] = down
+            if name.startswith('key_'):                                 # keypad: the key lights up white (emissive)
+                lit = self.on[name]
+                m.geom_matid[g] = self.digit_glow[name] if lit else self.digit_mat[name]
+                m.geom_rgba[g] = WHITE if lit else UNLIT_STICKER
+                m.geom_rgba[self.halo[name], 3] = 1.0 if lit else 0.0
+                continue
             m.geom_rgba[g] = ON if self.on[name] else DARK
             for cg, rgba in self.caps[name]:                            # the whole white button turns green
                 m.geom_rgba[cg] = ON if self.on[name] else rgba
