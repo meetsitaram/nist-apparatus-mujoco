@@ -6,11 +6,21 @@ apparatus at the competition.
 
 ![The apparatus](docs/preview.png)
 
+**Walk-through along the challenge route** (35 s, click to play):
+
+[![Walk-through](docs/walkthrough.jpg)](docs/walkthrough.mp4)
+
+**Every station worked** (keypad, door, task buttons, bulbs, can crusher, cans, counter, tote, crate; 110 s, click to play):
+
+[![Stations](docs/stations.jpg)](docs/stations.mp4)
+
+![In the hall, from the top of the stairs](docs/hall.png)
+
 ## Run
 
 ```bash
 pip install mujoco
-python view.py      # press 4 to show the route
+python view.py      # press 4 to show the route, 1 to hide the hall walls and ceiling
 ```
 
 Or load `nist_apparatus.xml` in any MuJoCo tool (MuJoCo 3.x; tested with 3.7). Reset to keyframe `start` for the
@@ -22,13 +32,15 @@ competition start state. No robot is included: add your own with `<include>` or 
 |---|---|
 | Door | Hinge with closing spring and latch; the lever must be turned to open it |
 | Keypad | 9 sprung buttons on a grid-marked board, each press toggles its white light on / off; the handwritten code sheet above (31425, as on the day) |
-| Button boards | 5 wall and 5 floor (45 deg) sprung push buttons, toggled green / off |
+| Button boards | 5 wall and 5 floor (45 deg) sprung push buttons, each press toggles its white light on / off |
 | Bulbs | 20 threaded holders (5 wall, 5 floor, 10 tray); a bulb twists out in 2 turns and catches again in any empty holder |
 | Counter | Drawers, cabinet doors and sliding doors with limits; a grey lidded tote and the blue milk crate on the countertop, a tape line between them |
 | Can crusher | Lever; the can is shown crushed once the lever is pulled down |
 | Loose objects | Cans, crate, drill, tote |
 | Terrain | Ramps, wedges, steps, 4x4 beams, stairs and rails (all lumber in the pine of our photos); all solid collision |
-| Markings | Pink tape from the scans; yellow-black safety tape where the real apparatus has it (floor lines at the stair foot, across the landing, along the top of the upper 4x4) |
+| Hall | The competition hall round the apparatus: our photos' carpet on the ground, beige partition walls and a wood-slat ceiling 7 m up (walls and ceiling in geom group 1: press 1 in the viewer to hide them) |
+| Light | Four ceiling spot lights under the hall ceiling casting shadows, a soft side light and a low fill for contrast |
+| Markings | Pink tape from the scans; yellow-black safety tape where the real apparatus has it (the start line and start mark, floor lines at the stair foot, across the landing, along the top of the upper 4x4) |
 
 ## Route
 

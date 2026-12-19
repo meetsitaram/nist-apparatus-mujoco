@@ -77,6 +77,9 @@ class Tasks:
                          if m.geom_bodyid[g] == m.joint(k).bodyid and m.geom_group[g] == 2 and m.geom_rgba[g][:3].mean() > 0.8
                          and not m.geom(g).name.endswith('_light')] for k, _, _ in self.keys}
         self.halo = {k: m.geom(k + '_glow').id for k, _, _ in self.keys if k.startswith('key_')}
+        self.glow = m.material('key_glow').id
+        self.mat0 = {g: int(m.geom_matid[g]) for k, _, g in self.keys}
+        self.mat0.update({cg: int(m.geom_matid[cg]) for v in self.caps.values() for cg, _ in v})
         self.digit_mat = {k: int(m.geom_matid[g]) for k, _, g in self.keys if k.startswith('key_')}
         self.digit_glow = {k: m.material(m.material(self.digit_mat[k]).name + '_glow').id for k in self.digit_mat}
         self.latch = m.equality('door_latch').id
@@ -100,9 +103,12 @@ class Tasks:
                 m.geom_rgba[g] = WHITE if lit else UNLIT_STICKER
                 m.geom_rgba[self.halo[name], 3] = 1.0 if lit else 0.0
                 continue
-            m.geom_rgba[g] = ON if self.on[name] else DARK
-            for cg, rgba in self.caps[name]:                            # the whole white button turns green
-                m.geom_rgba[cg] = ON if self.on[name] else rgba
+            lit = self.on[name]                                         # task buttons: light up white like the keypad
+            m.geom_matid[g] = self.glow if lit else self.mat0[g]        # (user, 2026-12-19: no green lights)
+            m.geom_rgba[g] = WHITE if lit else UNLIT_STICKER
+            for cg, rgba in self.caps[name]:
+                m.geom_matid[cg] = self.glow if lit else self.mat0[cg]
+                m.geom_rgba[cg] = WHITE if lit else rgba * np.array([0.9, 0.9, 0.9, 1.0])
         lever_down = d.qpos[self.handle] > LATCH
         if d.eq_active[self.latch] and lever_down:
             d.eq_active[self.latch] = 0

@@ -7,9 +7,12 @@
 
   <visual>
     <global offwidth="1920" offheight="1080"/>
-    <headlight ambient="0.42 0.42 0.42" diffuse="0.55 0.55 0.55" specular="0.05 0.05 0.05"/>
-    <map znear="0.0005"/>
+    <quality shadowsize="8192"/>
+    <headlight ambient="0.32 0.32 0.32" diffuse="0.06 0.06 0.06" specular="0.02 0.02 0.02"/>
+    <map znear="0.002"/>
   </visual>
+
+  <statistic extent="10" center="6.1 4.2 0.6"/>
 
   <custom>
     <numeric name="keypad_code" size="5" data="3 1 4 2 5"/>
@@ -48,6 +51,7 @@
 
   <asset>
     <texture type="2d" colorspace="auto" name="grid" builtin="checker" rgb1="0.32 0.34 0.36" rgb2="0.28 0.3 0.32" width="512" height="512"/>
+    <texture type="2d" colorspace="linear" name="hall_carpet" file="assets/textures/hall_carpet.png"/>
     <texture type="2d" colorspace="linear" name="photo_stair_board_0" file="assets/textures/stair_board_0.png"/>
     <texture type="2d" colorspace="linear" name="photo_stair_board_1" file="assets/textures/stair_board_1.png"/>
     <texture type="2d" colorspace="linear" name="bake_p0145" file="assets/textures/p0145.png"/>
@@ -161,8 +165,11 @@
     <texture type="2d" colorspace="linear" name="safety_tape" file="assets/textures/safety_tape.png"/>
     <texture type="2d" colorspace="linear" name="photo_button_board_ply" file="assets/textures/button_board_ply.png"/>
     <texture type="2d" colorspace="linear" name="photo_keypad_board" file="assets/textures/keypad_board.png"/>
+    <texture type="2d" colorspace="linear" name="photo_hall_wall" file="assets/textures/hall_wall.png"/>
+    <texture type="2d" colorspace="linear" name="photo_hall_ceiling" file="assets/textures/hall_ceiling.png"/>
     <material name="key_glow" emission="1"/>
     <material name="grid" texture="grid" texrepeat="20 20" reflectance="0.05"/>
+    <material name="hall_carpet" texture="hall_carpet" texuniform="true" texrepeat="0.5 0.625"/>
     <material name="photo_stair_board_0" texture="photo_stair_board_0"/>
     <material name="photo_stair_board_1" texture="photo_stair_board_1"/>
     <material name="bake_p0145" texture="bake_p0145"/>
@@ -263,6 +270,7 @@
     <material name="bake_p0545" texture="bake_p0545"/>
     <material name="bake_p0549" texture="bake_p0549"/>
     <material name="bake_p0559" texture="bake_p0559"/>
+    <material name="brushed_steel" specular="0.9" shininess="0.7" reflectance="0.15" rgba="0.6 0.6 0.61 1"/>
     <material name="photo_keypad_code_paper" texture="photo_keypad_code_paper"/>
     <material name="digit_1" texture="digit_1"/>
     <material name="digit_1_glow" texture="digit_1" emission="1"/>
@@ -285,6 +293,8 @@
     <material name="safety_tape" texture="safety_tape" texuniform="true" texrepeat="10 10"/>
     <material name="photo_button_board_ply" texture="photo_button_board_ply"/>
     <material name="photo_keypad_board" texture="photo_keypad_board"/>
+    <material name="photo_hall_wall" texture="photo_hall_wall"/>
+    <material name="photo_hall_ceiling" texture="photo_hall_ceiling"/>
     <mesh name="p0000" content_type="model/obj" file="assets/meshes/p0000.obj" inertia="shell"/>
     <mesh name="p0000_c0" content_type="model/obj" file="assets/meshes/p0000_c0.obj"/>
     <mesh name="p0000_c1" content_type="model/obj" file="assets/meshes/p0000_c1.obj"/>
@@ -6638,10 +6648,15 @@
     <mesh name="button_board_ply_0_quad" content_type="model/obj" file="assets/meshes/button_board_ply_0_quad.obj" inertia="shell"/>
     <mesh name="button_board_ply_1_quad" content_type="model/obj" file="assets/meshes/button_board_ply_1_quad.obj" inertia="shell"/>
     <mesh name="keypad_board_quad" content_type="model/obj" file="assets/meshes/keypad_board_quad.obj" inertia="shell"/>
+    <mesh name="hall_wall_s_quad" content_type="model/obj" file="assets/meshes/hall_wall_s_quad.obj" inertia="shell"/>
+    <mesh name="hall_wall_n_quad" content_type="model/obj" file="assets/meshes/hall_wall_n_quad.obj" inertia="shell"/>
+    <mesh name="hall_wall_w_quad" content_type="model/obj" file="assets/meshes/hall_wall_w_quad.obj" inertia="shell"/>
+    <mesh name="hall_wall_e_quad" content_type="model/obj" file="assets/meshes/hall_wall_e_quad.obj" inertia="shell"/>
+    <mesh name="hall_ceiling_quad" content_type="model/obj" file="assets/meshes/hall_ceiling_quad.obj" inertia="shell"/>
   </asset>
 
   <worldbody>
-    <geom name="ground" size="0 0 0.05" pos="7 4.2 0" type="plane" material="grid"/>
+    <geom name="ground" size="7.65 2.75 0.05" pos="6.15 4.65 0" type="plane" material="hall_carpet"/>
     <geom name="crusher_seat" size="0.043 0.04295 0.003" pos="2.5709 3.86085 1.0584" type="box" contype="4" conaffinity="3" group="3" rgba="0.5 0.5 0.5 0.3"/>
     <geom name="code_screen_face" pos="9.7491 5.05885 1.5508" quat="0.5 0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" material="photo_keypad_code_paper" rgba="1 1 1 1" mesh="code_screen_face_quad"/>
     <geom name="tote_tape" size="0.024 0.312 0.0004" pos="4.89 3.306 1.0344" type="box" contype="0" conaffinity="0" group="2" rgba="0.15 0.4 0.9 1"/>
@@ -6649,9 +6664,17 @@
     <geom name="safety_tape_1" size="0.425 0.024 0.0003" pos="3.6 4.045 0.1396" quat="0.707107 0 0 0.707107" type="box" contype="0" conaffinity="0" group="2" material="safety_tape" rgba="1 1 1 1"/>
     <geom name="safety_tape_2" size="0.59 0.024 0.0003" pos="1.83 4.22 1.1616" type="box" contype="0" conaffinity="0" group="2" material="safety_tape" rgba="1 1 1 1"/>
     <geom name="safety_tape_3" size="0.7631 0.024 0.0003" pos="9.12 4.7735 0.2676" quat="0.916905 0 0 0.399105" type="box" contype="0" conaffinity="0" group="2" material="safety_tape" rgba="1 1 1 1"/>
+    <geom name="safety_tape_4" size="1.215 0.024 0.0003" pos="10.96 4.215 0.1396" quat="0.707107 0 0 0.707107" type="box" contype="0" conaffinity="0" group="2" material="safety_tape" rgba="1 1 1 1"/>
+    <geom name="start_mark_stripe" size="0.15 0.024 0.0003" pos="11.68 4.14 0.1399" type="box" contype="0" conaffinity="0" group="2" material="safety_tape" rgba="1 1 1 1"/>
+    <geom name="start_mark_pink" size="0.024 0.15 0.0003" pos="11.68 4.14 0.1396" type="box" contype="0" conaffinity="0" group="2" rgba="0.93 0.27 0.55 1"/>
     <geom name="button_board_ply_0" pos="8.4795 4.8187 1.3812" quat="-0.5 -0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" material="photo_button_board_ply" rgba="1 1 1 1" mesh="button_board_ply_0_quad"/>
     <geom name="button_board_ply_1" pos="8.36698 4.8187 0.542521" quat="0.653281 0.270598 -0.270598 -0.653281" type="mesh" contype="0" conaffinity="0" group="2" material="photo_button_board_ply" rgba="1 1 1 1" mesh="button_board_ply_1_quad"/>
     <geom name="keypad_board" pos="9.7645 5.0595 1.2278" quat="0.5 0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="2" material="photo_keypad_board" rgba="1 1 1 1" mesh="keypad_board_quad"/>
+    <geom name="hall_wall_s" pos="6.15 1.9 3.5" quat="0 0 0.707107 0.707107" type="mesh" contype="0" conaffinity="0" group="1" material="photo_hall_wall" rgba="1 1 1 1" mesh="hall_wall_s_quad"/>
+    <geom name="hall_wall_n" pos="6.15 7.4 3.5" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" material="photo_hall_wall" rgba="1 1 1 1" mesh="hall_wall_n_quad"/>
+    <geom name="hall_wall_w" pos="-1.5 4.65 3.5" quat="0.5 0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" material="photo_hall_wall" rgba="1 1 1 1" mesh="hall_wall_w_quad"/>
+    <geom name="hall_wall_e" pos="13.8 4.65 3.5" quat="-0.5 -0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" material="photo_hall_wall" rgba="1 1 1 1" mesh="hall_wall_e_quad"/>
+    <geom name="hall_ceiling" pos="6.15 4.65 7" quat="0 1 0 0" type="mesh" contype="0" conaffinity="0" group="1" material="photo_hall_ceiling" rgba="1 1 1 1" mesh="hall_ceiling_quad"/>
     <geom name="route_000" size="0.03015 0.02 0.001" pos="11.3718 4.2174 0.1419" quat="0 0 0 1" type="box" contype="0" conaffinity="0" group="4" rgba="0.85 0.1 0.85 1"/>
     <geom name="route_001" size="0.03015 0.02 0.001" pos="11.3316 4.2174 0.1419" quat="0 0 0 1" type="box" contype="0" conaffinity="0" group="4" rgba="0.85 0.1 0.85 1"/>
     <geom name="route_002" size="0.0302 0.02 0.001" pos="11.2912 4.2174 0.1419" quat="0 0 0 1" type="box" contype="0" conaffinity="0" group="4" rgba="0.85 0.1 0.85 1"/>
@@ -7039,8 +7062,13 @@
     <geom name="route_stop_14" size="0.12 0.002" pos="5.532 4.7924 0.1429" type="cylinder" contype="0" conaffinity="0" group="4" rgba="1 0.85 0.1 1"/>
     <geom name="route_stop_16" size="0.12 0.002" pos="4.252 4.7924 0.1429" type="cylinder" contype="0" conaffinity="0" group="4" rgba="1 0.85 0.1 1"/>
     <geom name="route_stop_20" size="0.12 0.002" pos="1.832 3.8724 1.1653" type="cylinder" contype="0" conaffinity="0" group="4" rgba="1 0.85 0.1 1"/>
-    <light pos="7 4.2 6" dir="0 0 -1" type="directional" castshadow="false" diffuse="0.6 0.6 0.6"/>
-    <light pos="12 2 4" dir="-0.431934 0.259161 -0.863868" diffuse="0.4 0.4 0.4"/>
+    <light name="ceiling_light_0" pos="1.5 5.2 6.6" dir="0 -0.14834 -0.988936" cutoff="55" exponent="1" diffuse="0.26 0.26 0.26" specular="0.03 0.03 0.03"/>
+    <light name="ceiling_light_1" pos="4.5 5.2 6.6" dir="0 -0.14834 -0.988936" cutoff="55" exponent="1" diffuse="0.26 0.26 0.26" specular="0.03 0.03 0.03"/>
+    <light name="ceiling_light_2" pos="7.5 5.2 6.6" dir="0 -0.14834 -0.988936" cutoff="55" exponent="1" diffuse="0.26 0.26 0.26" specular="0.03 0.03 0.03"/>
+    <light name="ceiling_light_3" pos="10.5 5.2 6.6" dir="0 -0.14834 -0.988936" cutoff="55" exponent="1" diffuse="0.26 0.26 0.26" specular="0.03 0.03 0.03"/>
+    <light name="entrance_light" pos="12.9 4.6 5" dir="-0.668965 0 -0.743294" exponent="1" diffuse="0.28 0.28 0.28" specular="0.03 0.03 0.03"/>
+    <light name="front_ceiling_light" pos="12.6 4.6 6.6" dir="-0.481919 0 -0.876216" cutoff="40" exponent="1" diffuse="0.33 0.33 0.33" specular="0.03 0.03 0.03"/>
+    <light name="hall_key" pos="6.1 6.5 6" dir="0.218218 -0.436436 -0.872872" type="directional" castshadow="false" diffuse="0.14 0.14 0.14" specular="0.03 0.03 0.03"/>
     <body name="testbed">
       <geom type="mesh" contype="0" conaffinity="0" group="2" mass="0" material="photo_stair_board_0" rgba="1 1 1 1" mesh="p0000"/>
       <geom type="mesh" contype="4" conaffinity="3" group="3" density="300" rgba="0.5 0.5 0.5 0.3" mesh="p0000_c0"/>
@@ -15141,8 +15169,8 @@
       <geom name="crusher_grip" size="0.015 0.06" pos="0.24 0 0" quat="0.707107 0.707107 0 0" type="capsule" contype="8" conaffinity="11" density="900" rgba="0.15 0.15 0.15 1"/>
     </body>
     <body name="door" pos="9.75596 3.76518 0.2517">
-      <joint name="door" pos="0 0 0" axis="0 0 1" ref="-0.948237" stiffness="6" range="-1.74533 0" damping="3" frictionloss="0.1"/>
-      <geom pos="-9.75596 -3.76518 -0.2517" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.93 0.93 0.91 1" mesh="p0402"/>
+      <joint name="door" pos="0 0 0" axis="0 0 1" ref="-0.948237" stiffness="6" range="-1.74533 0" damping="8" frictionloss="0.1"/>
+      <geom pos="-9.75596 -3.76518 -0.2517" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.88 0.89 0.9 1" mesh="p0402"/>
       <geom pos="-9.75596 -3.76518 -0.2517" quat="1 0 0 0" type="mesh" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3" mesh="p0402_c0"/>
       <geom pos="-9.75596 -3.76518 -0.2517" quat="1 0 0 0" type="mesh" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3" mesh="p0402_c1"/>
       <geom pos="-9.75596 -3.76518 -0.2517" quat="1 0 0 0" type="mesh" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3" mesh="p0402_c2"/>
@@ -15152,8 +15180,8 @@
       <geom pos="-9.75596 -3.76518 -0.2517" quat="1 0 0 0" type="mesh" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3" mesh="p0402_c6"/>
       <geom pos="-9.75596 -3.76518 -0.2517" quat="1 0 0 0" type="mesh" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3" mesh="p0402_c7"/>
       <body name="door_handle" pos="0.698789 0.491234 0.82393">
-        <joint name="door_handle" pos="0 0 0" axis="0.583116 -0.812389 0" stiffness="1.5" range="0 0.8" damping="0.05" frictionloss="0.02"/>
-        <geom pos="-10.501 -4.28963 -1.07563" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.24 0.16 0.1 1" mesh="p0400"/>
+        <joint name="door_handle" pos="0 0 0" axis="0.583116 -0.812389 0" stiffness="1.5" range="0 0.8" damping="0.3" frictionloss="0.02"/>
+        <geom pos="-10.501 -4.28963 -1.07563" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" material="brushed_steel" rgba="0.6 0.6 0.61 1" mesh="p0400"/>
         <geom size="0.0075 0.0075 0.0025" pos="-0.12038 -0.0203899 -0.01028" type="box" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3"/>
         <geom size="0.0075 0.0025 0.01" pos="-0.12038 -0.0253899 0.00222" type="box" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3"/>
         <geom size="0.0025 0.005 0.01" pos="-0.12538 -0.0178899 0.00222" type="box" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3"/>
@@ -16447,7 +16475,7 @@
       <geom size="0.00522423 0.0004" pos="-0.0957712 -3.65318e-05 0.0222706" quat="0.924675 0.000145239 -0.380758 0" type="cylinder" contype="0" conaffinity="0" group="2" mass="0" rgba="0.12 0.12 0.12 1"/>
     </body>
     <body name="cabdoor_a" pos="6.0959 3.6375 0.2858">
-      <joint name="cabdoor_a" pos="0 0 0" axis="0 0 -1" range="0 1.91986" damping="0.3" frictionloss="0.05"/>
+      <joint name="cabdoor_a" pos="0 0 0" axis="0 0 -1" range="0 1.51844" damping="0.3" frictionloss="0.05"/>
       <geom pos="-6.0959 -3.6375 -0.2858" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.93 0.93 0.91 1" mesh="p0224"/>
       <geom pos="-6.0959 -3.6375 -0.2858" quat="1 0 0 0" type="mesh" contype="8" conaffinity="11" group="3" density="300" rgba="0.5 0.5 0.5 0.3" mesh="p0224_c0"/>
       <geom pos="-6.0959 -3.6375 -0.2858" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.93 0.93 0.91 1" mesh="p0225"/>
