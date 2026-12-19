@@ -6,13 +6,13 @@ apparatus at the competition.
 
 ![The apparatus](docs/preview.png)
 
-**Walk-through along the challenge route** (35 s, click to play):
+**Walk-through along the challenge route** (preview at 3x; [full video, 35 s](docs/walkthrough.mp4)):
 
-[![Walk-through](docs/walkthrough.jpg)](docs/walkthrough.mp4)
+[![Walk-through](docs/walkthrough.gif)](docs/walkthrough.mp4)
 
-**Every station worked** (keypad, door, task buttons, bulbs, can crusher, cans, counter, tote, crate; 110 s, click to play):
+**Every station worked** (keypad, door, task buttons, bulbs, can crusher, cans, counter, tote, crate; preview at 5x; [full video, 110 s](docs/stations.mp4)):
 
-[![Stations](docs/stations.jpg)](docs/stations.mp4)
+[![Stations](docs/stations.gif)](docs/stations.mp4)
 
 ![In the hall, from the top of the stairs](docs/hall.png)
 
