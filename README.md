@@ -14,8 +14,6 @@ apparatus at the competition.
 
 [![Stations](docs/stations.gif)](docs/stations.mp4)
 
-![In the hall, from the top of the stairs](docs/hall.png)
-
 ## Run
 
 ```bash
